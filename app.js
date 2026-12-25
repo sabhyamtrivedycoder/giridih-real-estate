@@ -1,4 +1,6 @@
 (() => {
+  const root = document.documentElement;
+
   function cleanInput(str, maxLen) {
     return String(str || '')
       .replace(/[<>`"'\\]/g, '')
@@ -7,6 +9,57 @@
       .trim()
       .slice(0, maxLen);
   }
+
+  // Sunlit Birch <-> Twilight Brass Architectural Theme Switcher
+  const themeKey = 'gre_theme_v1';
+  const themeBtn = document.getElementById('themeToggle');
+  function applyTheme(mode) {
+    if (mode === 'twilight') {
+      root.setAttribute('data-theme', 'twilight');
+      if (themeBtn) themeBtn.textContent = 'Sunlit Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      if (themeBtn) themeBtn.textContent = 'Twilight Mode';
+    }
+  }
+  try {
+    applyTheme(localStorage.getItem(themeKey) || 'twilight');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'twilight' ? 'sunlit' : 'twilight';
+        applyTheme(next);
+        localStorage.setItem(themeKey, next);
+      });
+    }
+  } catch (_) {
+    applyTheme('twilight');
+  }
+
+  // Cursor-tracked ambient brass radial glow
+  if (window.matchMedia('(pointer: fine)').matches) {
+    let rafGlow = 0;
+    window.addEventListener('pointermove', (e) => {
+      if (rafGlow) return;
+      rafGlow = requestAnimationFrame(() => {
+        root.style.setProperty('--mx', `${e.clientX}px`);
+        root.style.setProperty('--my', `${e.clientY}px`);
+        rafGlow = 0;
+      });
+    }, { passive: true });
+  }
+
+  // Top scroll progress hairline
+  const progressBar = document.createElement('div');
+  progressBar.className = 'scroll-progress';
+  document.body.prepend(progressBar);
+  function updateProgress() {
+    const doc = document.documentElement;
+    const total = doc.scrollHeight - doc.clientHeight;
+    const pct = total > 0 ? Math.min(100, (window.scrollY / total) * 100) : 0;
+    progressBar.style.width = `${pct.toFixed(1)}%`;
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
 
   // Mobile Menu
   const toggle = document.getElementById('menuToggle');
@@ -18,27 +71,37 @@
     });
   }
 
-  // Subtle Hero Elevation 3D Tilt
+  // Smooth Weighted Damped 3D Tilt on Hero Elevation Card
   const heroCard = document.getElementById('heroTilt');
   if (heroCard && window.matchMedia('(pointer: fine)').matches) {
-    heroCard.addEventListener('mousemove', (e) => {
+    let tx = 0, ty = 0, cx = 0, cy = 0, active = false;
+    function tick() {
+      cx += (tx - cx) * 0.09;
+      cy += (ty - cy) * 0.09;
+      heroCard.style.transform = `rotateY(${cx.toFixed(2)}deg) rotateX(${cy.toFixed(2)}deg)`;
+      if (active || Math.abs(tx - cx) > 0.02 || Math.abs(ty - cy) > 0.02) {
+        requestAnimationFrame(tick);
+      }
+    }
+    heroCard.addEventListener('pointerenter', () => { active = true; requestAnimationFrame(tick); });
+    heroCard.addEventListener('pointermove', (e) => {
       const rect = heroCard.getBoundingClientRect();
-      const dx = (e.clientX - rect.left) / rect.width - 0.5;
-      const dy = (e.clientY - rect.top) / rect.height - 0.5;
-      heroCard.style.transform = `rotateY(${(dx * 6).toFixed(2)}deg) rotateX(${(-dy * 5).toFixed(2)}deg)`;
+      tx = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+      ty = -((e.clientY - rect.top) / rect.height - 0.5) * 6;
     });
-    heroCard.addEventListener('mouseleave', () => {
-      heroCard.style.transform = '';
-    });
+    heroCard.addEventListener('pointerleave', () => { active = false; tx = 0; ty = 0; });
   }
 
-  // Reveal Observer
+  // Staggered Smooth Reveal Observer
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
+      let delay = 0;
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = `${Math.min(delay, 240)}ms`;
           entry.target.classList.add('visible');
+          delay += 70;
           io.unobserve(entry.target);
         }
       });
@@ -47,6 +110,25 @@
   } else {
     reveals.forEach((el) => el.classList.add('visible'));
   }
+
+  // Smooth Page-Fade Transition on Internal Extensionless Links
+  document.querySelectorAll('a[href]').forEach((link) => {
+    const href = link.getAttribute('href') || '';
+    if (
+      href.startsWith('#') ||
+      href.startsWith('http') ||
+      href.startsWith('tel:') ||
+      href.startsWith('mailto:') ||
+      link.target === '_blank'
+    ) {
+      return;
+    }
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.body.classList.add('page-leaving');
+      setTimeout(() => { window.location.href = href; }, 160);
+    });
+  });
 
   // Interactive Home Loan EMI + Zero-Brokerage Savings Calculator
   const budgetRange = document.getElementById('calcPrice');

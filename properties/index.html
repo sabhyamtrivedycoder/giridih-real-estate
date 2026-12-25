@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="twilight">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,14 +7,14 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Properties in Giridih | Flats, Villas, Commercial &amp; Plots</title>
   <meta name="description" content="Browse verified zero-brokerage flats, luxury villas, commercial spaces, and residential plots in Giridih across Barganda, Sihodih, Shastri Nagar, Barmasia, and Adarsh Nagar.">
-  <link rel="icon" href="favicon.ico" sizes="32x32">
-  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="64x64">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="../assets/favicon.png" sizes="64x64">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
   <div class="utility-bar">
@@ -34,31 +34,34 @@
 
   <header class="site-header">
     <div class="container nav-wrap">
-      <a href="index.html" class="brand">
-        <img src="assets/logo.png" alt="Giridih Real Estate Crest" class="brand-mark" width="76" height="52">
+      <a href="../" class="brand">
+        <img src="../assets/logo.png" alt="Giridih Real Estate Crest" class="brand-mark" width="76" height="50">
         <span class="brand-text">
           <span class="brand-name">Giridih Real Estate</span>
           <span class="brand-sub">Zero Brokerage &bull; 15 Years Trust</span>
         </span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html">Home</a>
-        <a href="properties.html" class="active">Properties</a>
-        <a href="about.html">About</a>
-        <a href="faq.html">FAQ</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy</a>
+        <a href="../">Home</a>
+        <a href="../properties/" class="active">Properties</a>
+        <a href="../about/">About</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../contact/">Contact</a>
+        <a href="../privacy/">Privacy</a>
       </nav>
-      <a href="https://wa.me/916202253290" target="_blank" rel="noopener noreferrer" class="nav-cta">Book Site Visit</a>
+      <div class="header-actions">
+        <button id="themeToggle" type="button" class="theme-toggle" aria-label="Switch architectural theme">Sunlit Mode</button>
+        <a href="https://wa.me/916202253290" target="_blank" rel="noopener noreferrer" class="nav-cta">Book Site Visit</a>
+      </div>
       <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
     </div>
     <nav id="mobileDrawer" class="mobile-drawer">
-      <a href="index.html">Home</a>
-      <a href="properties.html">Properties</a>
-      <a href="about.html">About Us</a>
-      <a href="faq.html">FAQ</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy.html">Privacy</a>
+      <a href="../">Home</a>
+      <a href="../properties/">Properties</a>
+      <a href="../about/">About Us</a>
+      <a href="../faq/">FAQ</a>
+      <a href="../contact/">Contact</a>
+      <a href="../privacy/">Privacy</a>
     </nav>
   </header>
 
@@ -81,9 +84,9 @@
         </div>
 
         <div class="prop-grid">
-          <article class="prop-card" data-type="apartment">
+          <article class="prop-card reveal" data-type="apartment">
             <div class="prop-img-wrap">
-              <img src="assets/sanskriti.jpg" alt="Sanskriti Apartment Barganda Giridih" loading="lazy">
+              <img src="../assets/sanskriti.jpg" alt="Sanskriti Apartment Barganda Giridih" loading="lazy">
               <span class="prop-badge">Apartment</span>
               <span class="prop-zero-badge">0% Brokerage</span>
             </div>
@@ -103,9 +106,9 @@
             </div>
           </article>
 
-          <article class="prop-card" data-type="apartment">
+          <article class="prop-card reveal" data-type="apartment">
             <div class="prop-img-wrap">
-              <img src="assets/krishna-vihar.jpeg" alt="Krishna Vihar Sihodih Giridih" loading="lazy">
+              <img src="../assets/krishna-vihar.jpeg" alt="Krishna Vihar Sihodih Giridih" loading="lazy">
               <span class="prop-badge">Luxury Apartment</span>
               <span class="prop-zero-badge">0% Brokerage</span>
             </div>
@@ -127,15 +130,15 @@
         </div>
 
         <div class="corridor-grid" style="margin-top: 38px;">
-          <article class="corridor-card" data-type="villa">
+          <article class="corridor-card reveal" data-type="villa">
             <h3>Sihodih &amp; Barmasia Villas</h3>
             <p>Private builder-floor and independent villa allocations plus verified residential plots curated off-market without middlemen markups.</p>
           </article>
-          <article class="corridor-card" data-type="commercial">
+          <article class="corridor-card reveal" data-type="commercial">
             <h3>Shastri Nagar &amp; Adarsh Nagar</h3>
             <p>Commercial retail frontages, showroom spaces, and prime Main Town ready flats ideal for families and clinic/office owners.</p>
           </article>
-          <article class="corridor-card" data-type="villa">
+          <article class="corridor-card reveal" data-type="villa">
             <h3>Isri Dumri &amp; Highway Land</h3>
             <p>Appreciation-focused residential plots and highway-adjacent land investments with verified title clear documentation for NRIs and local buyers.</p>
           </article>
@@ -149,23 +152,23 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">Giridih Real Estate</div>
-          <p class="lead" style="color: rgba(247, 244, 238, 0.72); font-size: 0.9rem;">Direct developer access across Giridih, Jharkhand — zero brokerage, free site visits.</p>
+          <p class="lead" style="color: rgba(246, 242, 234, 0.72); font-size: 0.9rem;">Direct developer access across Giridih, Jharkhand — zero brokerage, free site visits.</p>
         </div>
         <div class="footer-col">
           <h4>Navigation</h4>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Vikash Sinha</a></li>
-            <li><a href="faq.html">Buyer FAQ</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="../">Home</a></li>
+            <li><a href="../about/">About Vikash Sinha</a></li>
+            <li><a href="../faq/">Buyer FAQ</a></li>
+            <li><a href="../contact/">Contact</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Trust &amp; Legal</h4>
           <ul>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="privacy.html">Security Charter</a></li>
-            <li><a href="privacy.html">Terms &amp; Copyright</a></li>
+            <li><a href="../privacy/">Privacy Policy</a></li>
+            <li><a href="../privacy/">Security Charter</a></li>
+            <li><a href="../privacy/">Terms &amp; Copyright</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -188,10 +191,10 @@
     <p>This website uses zero third-party ad trackers and stores only your essential privacy preference locally.</p>
     <div class="cookie-actions">
       <button id="cookieAccept" type="button" class="cookie-btn">Accept Essential</button>
-      <a href="privacy.html" class="cookie-link">Privacy Policy</a>
+      <a href="../privacy/" class="cookie-link">Privacy Policy</a>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="../app.js"></script>
 </body>
 </html>
