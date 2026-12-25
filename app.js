@@ -1,6 +1,4 @@
 (() => {
-  const root = document.documentElement;
-
   function cleanInput(str, maxLen) {
     return String(str || '')
       .replace(/[<>`"'\\]/g, '')
@@ -8,44 +6,6 @@
       .replace(/\s+/g, ' ')
       .trim()
       .slice(0, maxLen);
-  }
-
-  // Sunlit Birch <-> Twilight Brass Architectural Theme Switcher
-  const themeKey = 'gre_theme_v1';
-  const themeBtn = document.getElementById('themeToggle');
-  function applyTheme(mode) {
-    if (mode === 'twilight') {
-      root.setAttribute('data-theme', 'twilight');
-      if (themeBtn) themeBtn.textContent = 'Sunlit Mode';
-    } else {
-      root.removeAttribute('data-theme');
-      if (themeBtn) themeBtn.textContent = 'Twilight Mode';
-    }
-  }
-  try {
-    applyTheme(localStorage.getItem(themeKey) || 'twilight');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        const next = root.getAttribute('data-theme') === 'twilight' ? 'sunlit' : 'twilight';
-        applyTheme(next);
-        localStorage.setItem(themeKey, next);
-      });
-    }
-  } catch (_) {
-    applyTheme('twilight');
-  }
-
-  // Cursor-tracked ambient brass radial glow
-  if (window.matchMedia('(pointer: fine)').matches) {
-    let rafGlow = 0;
-    window.addEventListener('pointermove', (e) => {
-      if (rafGlow) return;
-      rafGlow = requestAnimationFrame(() => {
-        root.style.setProperty('--mx', `${e.clientX}px`);
-        root.style.setProperty('--my', `${e.clientY}px`);
-        rafGlow = 0;
-      });
-    }, { passive: true });
   }
 
   // Top scroll progress hairline
@@ -71,13 +31,13 @@
     });
   }
 
-  // Smooth Weighted Damped 3D Tilt on Hero Elevation Card
+  // Weighted Damped Elevation Tilt on Hero Card
   const heroCard = document.getElementById('heroTilt');
   if (heroCard && window.matchMedia('(pointer: fine)').matches) {
     let tx = 0, ty = 0, cx = 0, cy = 0, active = false;
     function tick() {
-      cx += (tx - cx) * 0.09;
-      cy += (ty - cy) * 0.09;
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
       heroCard.style.transform = `rotateY(${cx.toFixed(2)}deg) rotateX(${cy.toFixed(2)}deg)`;
       if (active || Math.abs(tx - cx) > 0.02 || Math.abs(ty - cy) > 0.02) {
         requestAnimationFrame(tick);
@@ -86,8 +46,8 @@
     heroCard.addEventListener('pointerenter', () => { active = true; requestAnimationFrame(tick); });
     heroCard.addEventListener('pointermove', (e) => {
       const rect = heroCard.getBoundingClientRect();
-      tx = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
-      ty = -((e.clientY - rect.top) / rect.height - 0.5) * 6;
+      tx = ((e.clientX - rect.left) / rect.width - 0.5) * 5;
+      ty = -((e.clientY - rect.top) / rect.height - 0.5) * 4;
     });
     heroCard.addEventListener('pointerleave', () => { active = false; tx = 0; ty = 0; });
   }
@@ -99,9 +59,9 @@
       let delay = 0;
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.style.transitionDelay = `${Math.min(delay, 240)}ms`;
+          entry.target.style.transitionDelay = `${Math.min(delay, 210)}ms`;
           entry.target.classList.add('visible');
-          delay += 70;
+          delay += 65;
           io.unobserve(entry.target);
         }
       });
@@ -111,7 +71,7 @@
     reveals.forEach((el) => el.classList.add('visible'));
   }
 
-  // Smooth Page-Fade Transition on Internal Extensionless Links
+  // Smooth Page-Fade Transition on Internal Links
   document.querySelectorAll('a[href]').forEach((link) => {
     const href = link.getAttribute('href') || '';
     if (
