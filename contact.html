@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://sabhyamtrivedycoder.github.io; connect-src 'self'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Schedule a Free Site Tour | Giridih Real Estate</title>
+  <meta name="description" content="Book your free accompanied Giridih property site visit directly with Vikash Kumar Sinha. Zero brokerage.">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="64x64">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="container utility-wrap">
+      <div class="utility-meta">
+        <span>Mon - Fri (10:00 AM - 8:00 PM) &bull; Call Desk 24/7</span>
+        <a href="tel:+916202253290">+91 62022 53290</a>
+        <a href="mailto:giridihrealestate@gmail.com">giridihrealestate@gmail.com</a>
+      </div>
+      <div class="utility-social">
+        <a href="https://www.instagram.com/giridihrealestate/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61566876231860" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://wa.me/916202253290" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Giridih Real Estate Crest" class="brand-mark" width="76" height="52">
+        <span class="brand-text">
+          <span class="brand-name">Giridih Real Estate</span>
+          <span class="brand-sub">Zero Brokerage &bull; 15 Years Trust</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="about.html">About</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <a href="https://wa.me/916202253290" target="_blank" rel="noopener noreferrer" class="nav-cta">Book Site Visit</a>
+      <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+    </div>
+    <nav id="mobileDrawer" class="mobile-drawer">
+      <a href="index.html">Home</a>
+      <a href="properties.html">Properties</a>
+      <a href="about.html">About Us</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Direct Property Desk</span>
+        <h1 class="display-h1" style="margin: 14px 0 18px;">Schedule Your <em>Giridih Tour</em></h1>
+        <p class="lead">Share your preferred locality and property type below — every detail is sanitized safely and opens directly on Vikash Kumar Sinha's WhatsApp desk.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container calc-box">
+        <form id="greTourForm" class="calc-controls">
+          <div class="hp-trap" aria-hidden="true">
+            <label for="fWebsite">Leave blank</label>
+            <input id="fWebsite" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fName">Full Name</label>
+            <input id="fName" type="text" maxlength="80" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="fType">Property Interest</label>
+            <select id="fType">
+              <option value="3 BHK Flat (Sanskriti Apartment / Sihodih)">3 BHK Flat (Sanskriti / Krishna Vihar)</option>
+              <option value="2 BHK Budget Flat">2 BHK Budget Flat</option>
+              <option value="Independent Villa">Independent Villa</option>
+              <option value="Residential / Highway Plot">Residential / Highway Plot</option>
+              <option value="Commercial Showroom / Space">Commercial Showroom / Space</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fArea">Preferred Giridih Locality</label>
+            <input id="fArea" type="text" maxlength="80" placeholder="e.g., Shastri Nagar, Barmasia, Sihodih, Barganda, Isri Dumri" required>
+          </div>
+          <div class="field">
+            <label for="fNotes">Budget &amp; Preferred Visit Day</label>
+            <textarea id="fNotes" rows="3" maxlength="300" placeholder="Budget range, loan preference, tomorrow vs weekend tour..."></textarea>
+          </div>
+          <label class="consent-row" for="fConsent">
+            <input id="fConsent" type="checkbox" required>
+            <span>I agree to Giridih Real Estate contacting me strictly regarding property viewings under the <a href="privacy.html">Privacy Policy</a>.</span>
+          </label>
+          <button type="submit" class="btn-primary" style="width: 100%;">Open Sanitized Request on WhatsApp</button>
+        </form>
+
+        <div class="calc-summary">
+          <small>Speak Directly With Founder</small>
+          <h2 class="calc-emi" style="font-size: 1.95rem;">Vikash Kumar Sinha</h2>
+          <p style="font-size: 0.9rem; color: rgba(253,251,247,0.8); margin-bottom: 20px;">Available 24/7 on call for urgent buyer queries; guided tours Mon - Sat across Giridih.</p>
+          <div style="display: grid; gap: 10px; font-size: 0.94rem; margin-bottom: 24px;">
+            <div><strong>Phone / WhatsApp:</strong> +91 62022 53290</div>
+            <div><strong>Email:</strong> giridihrealestate@gmail.com</div>
+            <div><strong>Office Hours:</strong> Mon - Fri (10:00 AM - 8:00 PM)</div>
+            <div><strong>Region:</strong> Giridih, Jharkhand</div>
+          </div>
+          <a href="https://wa.me/916202253290" target="_blank" rel="noopener noreferrer" class="btn-bronze">Message +91 62022 53290 Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Giridih Real Estate</div>
+          <p class="lead" style="color: rgba(247, 244, 238, 0.72); font-size: 0.9rem;">Direct developer access across Giridih, Jharkhand — zero brokerage, free site visits.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="about.html">About Vikash Sinha</a></li>
+            <li><a href="faq.html">Buyer FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust &amp; Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="privacy.html">Security Charter</a></li>
+            <li><a href="privacy.html">Terms &amp; Copyright</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Concierge</h4>
+          <ul>
+            <li><a href="tel:+916202253290">+91 62022 53290</a></li>
+            <li><a href="mailto:giridihrealestate@gmail.com">giridihrealestate@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Giridih Real Estate. All rights reserved.</span>
+        <span>CSP Protected &bull; Crafted by shunya.exe</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Privacy notice">
+    <h4>Buyer Privacy Notice</h4>
+    <p>This website uses zero third-party ad trackers and stores only your essential privacy preference locally.</p>
+    <div class="cookie-actions">
+      <button id="cookieAccept" type="button" class="cookie-btn">Accept Essential</button>
+      <a href="privacy.html" class="cookie-link">Privacy Policy</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
